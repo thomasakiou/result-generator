@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Upload Debug - Result Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        #fileInput {
+            margin: 10px 0;
+            padding: 10px;
+        }
+        select {
+            padding: 8px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSV Upload Debug Tool</h1>
+    
+    <div class="test-section">
+        <h2>School Management</h2>
+        <button onclick="loadSchools()">Load Schools</button>
+        <button onclick="createDefaultSchool()">Create Default School</button>
+        <div id="schools-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>CSV Template</h2>
+        <button onclick="downloadTemplate()">Download CSV Template</button>
+        <div id="template-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>CSV Upload Test</h2>
+        <div>
+            <label for="schoolSelect">School:</label>
+            <select id="schoolSelect">
+                <option value="">Select School</option>
+            </select>
+        </div>
+        
+        <div>
+            <label for="fileInput">CSV File:</label>
+            <input type="file" id="fileInput" accept=".csv" />
+        </div>
+        
+        <button onclick="uploadCSV()">Upload CSV</button>
+        <div id="upload-result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        async function loadSchools() {
+            const resultDiv = document.getElementById('schools-result');
+            resultDiv.innerHTML = '<div class="result">Loading schools...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/schools`);
+                const schools = await response.json();
+                
+                if (response.ok) {
+                    const schoolSelect = document.getElementById('schoolSelect');
+                    schoolSelect.innerHTML = '<option value="">Select School</option>';
+                    
+                    schools.forEach(school => {
+                        const option = document.createElement('option');
+                        option.value = school.id;
+                        option.textContent = school.name;
+                        schoolSelect.appendChild(option);
+                    });
+                    
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <strong>✅ Schools loaded successfully!</strong>
+                            <pre>${JSON.stringify(schools, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <strong>❌ Failed to load schools</strong>
+                            <pre>${JSON.stringify(schools, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Network error loading schools</strong>
+                        <pre>Error: ${error.message}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        async function createDefaultSchool() {
+            const resultDiv = document.getElementById('schools-result');
+            resultDiv.innerHTML = '<div class="result">Creating default school...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/schools`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: 'Test High School',
+                        address: '123 Test Street',
+                        email: 'test@school.edu',
+                        phone: '+1234567890'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <strong>✅ School created successfully!</strong>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        </div>
+                    `;
+                    loadSchools(); // Refresh schools list
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <strong>❌ Failed to create school</strong>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Network error creating school</strong>
+                        <pre>Error: ${error.message}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        async function downloadTemplate() {
+            const resultDiv = document.getElementById('template-result');
+            resultDiv.innerHTML = '<div class="result">Downloading template...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/download-template`);
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'student_template_debug.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <strong>✅ Template downloaded successfully!</strong>
+                            <p>Check your downloads folder for 'student_template_debug.csv'</p>
+                        </div>
+                    `;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <strong>❌ Failed to download template</strong>
+                            <pre>${error}</pre>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Network error downloading template</strong>
+                        <pre>Error: ${error.message}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        async function uploadCSV() {
+            const resultDiv = document.getElementById('upload-result');
+            const fileInput = document.getElementById('fileInput');
+            const schoolSelect = document.getElementById('schoolSelect');
+            
+            const file = fileInput.files[0];
+            const schoolId = schoolSelect.value;
+            
+            if (!file) {
+                resultDiv.innerHTML = '<div class="result error">Please select a CSV file</div>';
+                return;
+            }
+            
+            if (!schoolId) {
+                resultDiv.innerHTML = '<div class="result error">Please select a school</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="result">Uploading CSV...</div>';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('school_id', schoolId);
+                
+                const response = await fetch(`${API_BASE}/api/upload-csv`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <strong>✅ CSV uploaded successfully!</strong>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <strong>❌ CSV upload failed</strong>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Network error uploading CSV</strong>
+                        <pre>Error: ${error.message}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        // Load schools on page load
+        window.addEventListener('load', loadSchools);
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Entry - Result Generator</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1><i class="fas fa-graduation-cap"></i> Student Result Generator</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="upload.html" class="nav-item">
+                    <i class="fas fa-file-csv"></i> Upload CSV
+                </a>
+                <a href="manual-entry.html" class="nav-item active">
+                    <i class="fas fa-edit"></i> Manual Entry
+                </a>
+            </nav>
+        </header>
+
+        <div class="manual-entry-section">
+            <h2><i class="fas fa-user-plus"></i> Manual Student Entry</h2>
+            <p>Add individual students and their results manually</p>
+            
+            <div class="entry-container">
+                <!-- Step Progress -->
+                <div class="step-progress">
+                    <div class="step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Student Info</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Subjects & Scores</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Review & Save</div>
+                    </div>
+                </div>
+
+                <form id="manualEntryForm">
+                    <!-- Step 1: Student Information -->
+                    <div class="form-step active" id="formStep1">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h2><i class="fas fa-user"></i> Student Information</h2>
+                                <p>Enter the basic student details</p>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="school_id">
+                                        <i class="fas fa-school"></i>
+                                        School *
+                                    </label>
+                                    <select id="school_id" name="school_id" required>
+                                        <option value="">Select School</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="student_number">
+                                        <i class="fas fa-hashtag"></i>
+                                        Student Number *
+                                    </label>
+                                    <input type="text" id="student_number" name="student_number" 
+                                           placeholder="e.g., STU001" required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="student_name">
+                                        <i class="fas fa-user"></i>
+                                        Student Name *
+                                    </label>
+                                    <input type="text" id="student_name" name="student_name" 
+                                           placeholder="Enter full name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="class_name">
+                                        <i class="fas fa-users"></i>
+                                        Class
+                                    </label>
+                                    <input type="text" id="class_name" name="class_name" 
+                                           placeholder="e.g., Grade 10A">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="term">
+                                        <i class="fas fa-calendar"></i>
+                                        Term
+                                    </label>
+                                    <select id="term" name="term">
+                                        <option value="">Select Term</option>
+                                        <option value="First Term">First Term</option>
+                                        <option value="Second Term">Second Term</option>
+                                        <option value="Third Term">Third Term</option>
+                                        <option value="Annual">Annual</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sex">
+                                        <i class="fas fa-venus-mars"></i>
+                                        Sex
+                                    </label>
+                                    <select id="sex" name="sex">
+                                        <option value="">Select Sex</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="year_session">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        Session
+                                    </label>
+                                    <input type="text" id="year_session" name="year_session" 
+                                           placeholder="e.g., 2023/2024">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="teacher_name">
+                                        <i class="fas fa-user-tie"></i>
+                                        Class Teacher Name
+                                    </label>
+                                    <input type="text" id="teacher_name" name="teacher_name" 
+                                           placeholder="Enter teacher's name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="number_in_class">
+                                        <i class="fas fa-sort-numeric-up"></i>
+                                        Number in Class
+                                    </label>
+                                    <input type="number" id="number_in_class" name="number_in_class" 
+                                           placeholder="e.g., 30" min="1">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="days_open">
+                                        <i class="fas fa-calendar-day"></i>
+                                        Days School Opened
+                                    </label>
+                                    <input type="number" id="days_open" name="days_open" 
+                                           placeholder="e.g., 103" min="1">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="days_present">
+                                        <i class="fas fa-calendar-check"></i>
+                                        Days Student Present
+                                    </label>
+                                    <input type="number" id="days_present" name="days_present" 
+                                           placeholder="e.g., 101" min="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="promotion_status">
+                                        <i class="fas fa-trophy"></i>
+                                        Promotion Status
+                                    </label>
+                                    <select id="promotion_status" name="promotion_status">
+                                        <option value="">Select Status</option>
+                                        <option value="Promoted">Promoted</option>
+                                        <option value="Not Promoted">Not Promoted</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="teacher_comment">
+                                        <i class="fas fa-comment-alt"></i>
+                                        Teacher's Comment
+                                    </label>
+                                    <textarea id="teacher_comment" name="teacher_comment" 
+                                              placeholder="Enter teacher's comment about the student's performance..." 
+                                              rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="window.history.back()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn-primary" onclick="nextStep()">
+                                    Next <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Subjects and Scores -->
+                    <div class="form-step" id="formStep2">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h2><i class="fas fa-book"></i> Subjects & Scores</h2>
+                                <p>Add subjects and their corresponding scores</p>
+                            </div>
+
+                            <div class="subjects-section">
+                                <div class="subjects-header">
+                                    <h3>Subjects</h3>
+                                    <button type="button" class="btn-small" onclick="addSubject()">
+                                        <i class="fas fa-plus"></i> Add Subject
+                                    </button>
+                                </div>
+
+                                <div id="subjectsContainer">
+                                    <!-- Subject entries will be added here -->
+                                </div>
+
+                                <div class="add-subject-template" style="display: none;">
+                                    <div class="subject-entry">
+                                        <div class="subject-form-grid">
+                                            <div class="form-group">
+                                                <label>Subject Name *</label>
+                                                <input type="text" name="subject_name[]" placeholder="e.g., Mathematics" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>CA1 (30)</label>
+                                                <input type="number" name="ca1[]" min="0" max="30" 
+                                                       placeholder="0-30">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>CA2 (30)</label>
+                                                <input type="number" name="ca2[]" min="0" max="30" 
+                                                       placeholder="0-30">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Exam (40)</label>
+                                                <input type="number" name="exam[]" min="0" max="40" 
+                                                       placeholder="0-40">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Total</label>
+                                                <input type="number" name="total[]" min="0" max="100" 
+                                                       placeholder="Auto-calculated" readonly>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Grade</label>
+                                                <input type="text" name="grade[]" placeholder="Auto-calculated" readonly>
+                                            </div>
+                                            <div class="subject-actions">
+                                                <button type="button" class="btn-remove" onclick="removeSubject(this)">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="previousStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn-primary" onclick="nextStep()">
+                                    Review <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="debugSubjects()" style="margin-left: 10px;">
+                                    Debug
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Review and Save -->
+                    <div class="form-step" id="formStep3">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h2><i class="fas fa-check-circle"></i> Review & Save</h2>
+                                <p>Review the information before saving</p>
+                            </div>
+
+                            <div class="review-section">
+                                <div class="review-card">
+                                    <h3><i class="fas fa-user"></i> Student Information</h3>
+                                    <div class="review-grid" id="reviewStudentInfo">
+                                        <!-- Student info will be populated here -->
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h3><i class="fas fa-book"></i> Subjects & Scores</h3>
+                                    <div class="review-subjects" id="reviewSubjects">
+                                        <!-- Subjects will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="previousStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save Student
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="testSaveFunction()" style="margin-left: 10px;">
+                                    Test Save
+                                </button>
+                                <button type="button" class="btn-info" onclick="directSave()" style="margin-left: 10px;">
+                                    Direct Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Success/Error Message -->
+                <div id="saveResult" class="result-message" style="display: none;">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/manual-entry.js"></script>
+
+
+</body>
+</html>

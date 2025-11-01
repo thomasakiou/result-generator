@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Student Data - Result Generator</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1><i class="fas fa-graduation-cap"></i> Student Result Generator</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="upload.html" class="nav-item active">
+                    <i class="fas fa-file-csv"></i> Upload CSV
+                </a>
+                <a href="manual-entry.html" class="nav-item">
+                    <i class="fas fa-edit"></i> Manual Entry
+                </a>
+            </nav>
+        </header>
+
+        <div class="upload-section">
+            <h2><i class="fas fa-upload"></i> Upload Student Data</h2>
+            
+            <!-- Instructions -->
+            <div class="instructions-card">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <ol>
+                    <li>Download the CSV template to see the required format</li>
+                    <li>Fill in your student data following the template structure</li>
+                    <li>Select the appropriate school (or leave default)</li>
+                    <li>Upload your CSV file</li>
+                </ol>
+                <div class="template-download">
+                    <button id="downloadTemplate" class="btn-download">
+                        <i class="fas fa-download"></i> Download CSV Template
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Form -->
+            <div class="upload-form-card">
+                <h3><i class="fas fa-file-upload"></i> Upload CSV File</h3>
+                
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="school_id">Select School:</label>
+                        <select name="school_id" id="school_id">
+                            <option value="">Use Default School</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="csvFile">Choose CSV File:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="csvFile" name="file" accept=".csv" required>
+                            <div class="file-input-display">
+                                <i class="fas fa-file-csv"></i>
+                                <span>Click to select CSV file</span>
+                            </div>
+                        </div>
+                        <small class="help-text">Only CSV files are accepted</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-upload">
+                            <i class="fas fa-upload"></i> Upload & Process
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Progress & Results -->
+            <div id="uploadProgress" class="progress-card" style="display: none;">
+                <h3><i class="fas fa-spinner fa-spin"></i> Processing...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p>Please wait while we process your CSV file...</p>
+            </div>
+
+            <div id="uploadResult" class="result-card" style="display: none;">
+                <div class="result-content"></div>
+            </div>
+        </div>
+
+        <!-- CSV Format Guide -->
+        <div class="format-guide">
+            <h3><i class="fas fa-table"></i> CSV Format Requirements</h3>
+            
+            <div class="format-tabs">
+                <button class="tab-btn active" onclick="showTab('required')">Required Columns</button>
+                <button class="tab-btn" onclick="showTab('subjects')">Subject Columns</button>
+                <button class="tab-btn" onclick="showTab('example')">Example Data</button>
+            </div>
+
+            <div id="required" class="tab-content active">
+                <h4>Required Student Information Columns:</h4>
+                <ul class="column-list">
+                    <li><strong>student_number</strong> - Unique identifier for student</li>
+                    <li><strong>name</strong> - Student's full name</li>
+                    <li><strong>sex</strong> - Male/Female</li>
+                    <li><strong>class_name</strong> - Student's class (e.g., Grade 10A)</li>
+                    <li><strong>term</strong> - Academic term</li>
+                    <li><strong>year_session</strong> - Academic year (e.g., 2023/2024)</li>
+                    <li><strong>teacher_name</strong> - Class teacher's name</li>
+                    <li><strong>teacher_comment</strong> - Teacher's remarks</li>
+                    <li><strong>promotion_status</strong> - Promoted/Not Promoted</li>
+                    <li><strong>days_open</strong> - Total school days</li>
+                    <li><strong>days_present</strong> - Days student attended</li>
+                    <li><strong>number_in_class</strong> - Position in class</li>
+                </ul>
+            </div>
+
+            <div id="subjects" class="tab-content">
+                <h4>Subject Score Columns (Repeat for each subject):</h4>
+                <ul class="column-list">
+                    <li><strong>subject_name_1</strong> - First subject name</li>
+                    <li><strong>ca1_1</strong> - First continuous assessment score</li>
+                    <li><strong>ca2_1</strong> - Second continuous assessment score</li>
+                    <li><strong>exam_1</strong> - Examination score</li>
+                    <li><strong>subject_name_2</strong> - Second subject name</li>
+                    <li><strong>ca1_2, ca2_2, exam_2</strong> - Scores for second subject</li>
+                    <li><em>...continue pattern for more subjects</em></li>
+                </ul>
+            </div>
+
+            <div id="example" class="tab-content">
+                <h4>Example Row:</h4>
+                <div class="example-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>student_number</th>
+                                <th>name</th>
+                                <th>sex</th>
+                                <th>class_name</th>
+                                <th>subject_name_1</th>
+                                <th>ca1_1</th>
+                                <th>ca2_1</th>
+                                <th>exam_1</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>STU001</td>
+                                <td>John Doe</td>
+                                <td>Male</td>
+                                <td>Grade 10A</td>
+                                <td>Mathematics</td>
+                                <td>25</td>
+                                <td>22</td>
+                                <td>65</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>

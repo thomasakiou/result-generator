@@ -1,0 +1,9 @@
+# Root requirements file for development setup
+# For specific backend dependencies, see backend/requirements.txt
+# For frontend, no Python dependencies are needed (pure HTML/CSS/JS)
+
+# This file can be used to install dependencies for the entire project
+-r backend/requirements.txt
+psycopg2-binary==2.9.9
+python-dotenv==1.0.0
+numpy==1.26.4

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Generator Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1><i class="fas fa-graduation-cap"></i> Student Result Generator</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="upload.html" class="nav-item">
+                    <i class="fas fa-file-csv"></i> Upload CSV
+                </a>
+                <a href="manual-entry.html" class="nav-item">
+                    <i class="fas fa-edit"></i> Manual Entry
+                </a>
+            </nav>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon schools">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="schoolsCount">0</h3>
+                    <p>Schools</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon students">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="studentsCount">0</h3>
+                    <p>Students</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon results">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="resultsCount">0</h3>
+                    <p>Results Generated</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="actions-section">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="upload.html" class="action-btn primary">
+                    <i class="fas fa-upload"></i>
+                    Upload Student Data (CSV)
+                </a>
+                <a href="#" id="downloadTemplate" class="action-btn secondary">
+                    <i class="fas fa-download"></i>
+                    Download CSV Template
+                </a>
+                <a href="manual-entry.html" class="action-btn info">
+                    <i class="fas fa-plus"></i>
+                    Add Single Student
+                </a>
+            </div>
+        </div>
+
+        <!-- Schools Section -->
+        <div class="schools-section">
+            <h2><i class="fas fa-school"></i> Schools</h2>
+            <div id="schoolsContainer">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading schools...
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Section -->
+        <div class="students-section">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Recent Students</h2>
+                <div class="batch-actions">
+                    <button class="btn-batch" onclick="generateBatchResults()">
+                        <i class="fas fa-file-pdf"></i> Generate Selected PDFs
+                    </button>
+                </div>
+            </div>
+            
+            <div id="studentsContainer">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading students...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Student Details</h2>
+            <div id="studentDetails"></div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin fa-3x"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
